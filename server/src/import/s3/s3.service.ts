@@ -8,7 +8,6 @@ import { ConfigService } from '@nestjs/config';
 import type { Readable } from 'node:stream';
 import type { Env } from '../../config.js';
 
-/** The only place that talks to AWS. */
 @Injectable()
 export class S3Service {
   private readonly client: S3Client;
@@ -27,7 +26,6 @@ export class S3Service {
     });
   }
 
-  /** Yields the bucket's keys one listing page (up to 1000 keys) at a time. */
   async *listPages(): AsyncGenerator<string[]> {
     const pages = paginateListObjectsV2(
       { client: this.client },

@@ -28,7 +28,6 @@ import { Reader } from './Reader.tsx'
 
 const PAGE_SIZE = 20
 
-/** One entry per title: the same book often exists in several formats. */
 function groupByTitle(books: Book[]) {
   const editions = new Map<string, Book[]>()
   for (const book of books) {

@@ -31,9 +31,6 @@ export function validateEnv(raw: Record<string, string | undefined>): Env {
   throw new Error(problems.join('; '));
 }
 
-/**
- * Reads .env (local runs) and the process environment (Docker).
- * A function, so tests can set their variables before the environment is read.
- */
+// A function, so tests can set their variables before the environment is read.
 export const appConfig = (options: { ignoreEnvFile?: boolean } = {}) =>
   ConfigModule.forRoot({ isGlobal: true, validate: validateEnv, ...options });

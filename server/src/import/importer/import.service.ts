@@ -38,10 +38,6 @@ export class ImportService {
     return this.lastImport;
   }
 
-  /**
-   * Copies books that are in S3 but not on disk. Concurrent callers share one run.
-   * The automatic import passes a signal, and Stop aborts that run at once.
-   */
   importNewBooks(signal?: AbortSignal): Promise<ImportResult> {
     // A manual fetch never shares an automatic run, because Stop may cut that
     // run short, and nobody shares a run that was already stopped. The caller
@@ -74,12 +70,7 @@ export class ImportService {
     this.lastImport = { at: new Date().toISOString(), ...result, error };
   }
 
-  /**
-   * Walks the bucket one listing page at a time and downloads each page's
-   * missing books before asking for the next, so memory does not grow with the bucket.
-   */
   private async importPages(): Promise<ImportResult> {
-    // Files already on disk, plus the ones this run has already queued.
     const known = new Set(await readdir(this.books.dir));
     const total: ImportResult = { imported: 0, failed: 0 };
 
@@ -92,7 +83,6 @@ export class ImportService {
     return total;
   }
 
-  /** The books of one page that are not known yet, as local filename -> S3 key. */
   private findMissing(keys: string[], known: Set<string>): Map<string, string> {
     // shortcut: S3 folders are flattened to the filename, so two keys with the
     // same filename keep only the first; store the full key if that ever happens.
@@ -106,7 +96,6 @@ export class ImportService {
     return missing;
   }
 
-  /** Downloads a few books at a time. One failed book does not stop the rest. */
   private async downloadAll(
     missing: Map<string, string>,
   ): Promise<ImportResult> {
@@ -123,7 +112,6 @@ export class ImportService {
           result.imported++;
         } catch (err) {
           if (this.signal?.aborted) break; // cut by Stop, not a failure
-          // A failed book stays missing, so the next import retries it.
           result.failed++;
           this.logger.warn(`Failed to import "${key}": ${String(err)}`);
         }

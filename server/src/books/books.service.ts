@@ -11,7 +11,6 @@ export interface Book {
   format: string;
 }
 
-// Hidden files and in-progress downloads (*.tmp) are not books.
 export const isBookFile = (file: string) =>
   !file.startsWith('.') && !file.endsWith('.tmp');
 
@@ -41,7 +40,6 @@ export class BooksService {
       .sort((a, b) => a.title.localeCompare(b.title));
   }
 
-  /** Absolute path of a book, or 404. The filename was already checked by BookFilePipe. */
   async pathOf(file: string): Promise<string> {
     const path = join(this.dir, file);
     const info = await stat(path).catch(() => null);

@@ -18,16 +18,13 @@ export class ImportController {
     };
   }
 
-  /** Fetch: starts a manual import in the background. Never touches the timer. */
   @Post()
   @HttpCode(202)
   fetch() {
-    // The outcome is reported through the status endpoint.
     void this.importer.importNewBooks().catch(() => {});
     return this.status();
   }
 
-  /** Start: turns automatic imports back on. Only this does; a fetch never will. */
   @Post('auto/start')
   @HttpCode(200)
   start() {
@@ -35,7 +32,6 @@ export class ImportController {
     return this.status();
   }
 
-  /** Stop: ends automatic imports. Browsing and manual fetch keep working. */
   @Post('auto/stop')
   @HttpCode(200)
   stop() {

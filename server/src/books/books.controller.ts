@@ -19,8 +19,6 @@ export class BooksController {
 
   @Get(':file')
   async open(@Param('file', BookFilePipe) file: string, @Res() res: Response) {
-    // sendFile sets the content type and handles range requests.
-    // An imported book never changes, so the browser may cache it.
     const path = await this.books.pathOf(file);
     res.set('X-Content-Type-Options', 'nosniff');
     if (!INLINE.has(extname(file).toLowerCase())) res.attachment(file);

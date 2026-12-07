@@ -87,7 +87,6 @@ function BookContent({ book }: { book: Book }) {
     )
   }
   if (book.format === 'PDF') {
-    // The browser's own PDF viewer; repeat opens are served from the HTTP cache.
     return <iframe title={book.title} src={bookUrl(book.file)} style={frameStyle} />
   }
   return (
@@ -102,7 +101,6 @@ function BookContent({ book }: { book: Book }) {
 
 const frameStyle = { width: '100%', height: '100%', border: 0 }
 
-// The policy stops the book from loading anything from the network, such as a tracking image.
 const pageHead =
   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">` +
   '<style>body{font:16px/1.7 system-ui,sans-serif;max-width:65ch;margin:0}</style>'

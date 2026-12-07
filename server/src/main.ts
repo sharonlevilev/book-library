@@ -9,7 +9,6 @@ import type { Env } from './config.js';
 const app = await NestFactory.create<NestExpressApplication>(AppModule);
 const config = app.get<ConfigService<Env, true>>(ConfigService);
 
-// Serve the built frontend when it exists, so one process runs the whole app.
 const webDir = resolve(config.get('WEB_DIR', { infer: true }));
 if (existsSync(webDir)) app.useStaticAssets(webDir);
 

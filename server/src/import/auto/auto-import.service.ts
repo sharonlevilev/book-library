@@ -6,10 +6,6 @@ import { ImportService } from '../importer/import.service.js';
 
 const TIMER = 'auto-import';
 
-/**
- * The timer behind automatic updates. It keeps no position: every run downloads
- * whatever is in S3 and not on disk, so Start simply continues from there.
- */
 @Injectable()
 export class AutoImportService implements OnModuleInit, OnModuleDestroy {
   // Set while the automatic import is on; aborting it cuts a run in flight.
@@ -33,7 +29,6 @@ export class AutoImportService implements OnModuleInit, OnModuleDestroy {
     if (this.stopper) return;
     const { signal } = (this.stopper = new AbortController());
     const seconds = this.config.get('POLL_SECONDS', { infer: true });
-    // Failures are logged and kept in the import status; the next tick retries.
     const tick = () =>
       void this.importer.importNewBooks(signal).catch(() => {});
     tick();
