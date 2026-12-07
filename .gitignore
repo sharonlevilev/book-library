@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+# Imported books only; server/src/books is source code.
+/server/books/
+*.tsbuildinfo
+.DS_Store
+candidate_accessKeys.csv
+# Personal notes and editor tooling, not part of the submission.
+/flow.html
+/.claude/

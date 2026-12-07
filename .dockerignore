@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.env
+**/*.tsbuildinfo
+server/books
+.claude
+.git
+*.csv
+flow.html
